@@ -1,0 +1,34 @@
+{
+  "name": "Citizen Sleeper 2 Korean Patch",
+  "game": "Citizen Sleeper 2: Starward Vector",
+  "supported_game_version": "1.2.23",
+  "unity_version": "2022.3.40f1",
+  "strategy": "local_direct_unity_textasset_repack",
+  "font_strategy": {
+    "status": "runtime_verified",
+    "target": "TextMeshPro Korean fallback font asset generated at runtime from bundled TTF",
+    "preferred_source_font": "Nanum Gothic",
+    "font_license": "SIL Open Font License 1.1",
+    "runtime_loader": "plugins/CitizenSleeper2KoreanFontLoader/bin/Release/CitizenSleeper2KoreanFontLoader.dll",
+    "font_files": [
+      "third_party/fonts/nanumgothic/NanumGothic-Regular.ttf",
+      "third_party/fonts/nanumgothic/OFL.txt"
+    ],
+    "notes": "BepInEx plugin registers the bundled Nanum Gothic TTF as a private process font, creates a dynamic TextMeshPro font asset, and adds it as a global/runtime fallback. Runtime verified in Citizen Sleeper 2 Unity 2022.3.40f1."
+  },
+  "targets": [
+    {
+      "relative_path": "Citizen Sleeper 2_Data/sharedassets0.assets",
+      "sha256": "ea40b807872899fd204c7839092bb3ab03e3e091216cb6171f375810d5122d10",
+      "objects": [
+        {
+          "path_id": 395,
+          "role": "english_ink_textasset"
+        }
+      ]
+    }
+  ],
+  "translation_files": [
+    "translations/ko/sample_patch.json"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "game": "Citizen Sleeper 2: Starward Vector",
+  "game_version": "1.2.23",
+  "source_language": "en",
+  "target_language": "ko",
+  "entries": [
+    {
+      "id": "4892029b6b3f6dbf",
+      "asset_file": "Citizen Sleeper 2_Data/sharedassets0.assets",
+      "path_id": 395,
+      "pointer": "/root/2/RebootInterruptedScene/8",
+      "source_preview": "In the moment before waking, the dark space before conscious thought...",
+      "ko": "깨어나기 직전, 의식이라는 생각이 떠오르기 전의 어둠 속에서, 당신은 흩어진 자신의 조각들을 찾아 헤맨다."
+    },
+    {
+      "id": "9a283cd9d46af428",
+      "asset_file": "Citizen Sleeper 2_Data/sharedassets0.assets",
+      "path_id": 395,
+      "pointer": "/root/2/RebootInterruptedScene/33",
+      "source_preview": "\"Wake up, Sleeper.\" The voice is whispered in your ear.",
+      "ko": "\"일어나, 슬리퍼.\" 귓가에 속삭이는 목소리가 들린다."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Generated local extraction output. Do not distribute original game text.
+translations/source_*.jsonl
+translations/ko/template_full*.json
+translations/ko/merged_patch*.json
+translations/work/
+
+# Local build and patch sandboxes.
+build/
+dist/
+diagnostics/
+*.log
+
+# Local/prototype font bundles from installed games. Public packages should
+# build redistributable font assets instead of committing these binaries.
+font_bundles/
+*_sdf_u2018
+*_sdf_u2019
+
+# Python local caches.
+__pycache__/
+.pytest_cache/
+
+# C# build intermediates. The checked-in release DLL is intentionally kept for
+# end-user installation packages.
+plugins/**/obj/

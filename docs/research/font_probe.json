@@ -1,0 +1,166 @@
+{
+  "hangul_sample": "가나다라마바사아자차카타파하한글",
+  "fonts": [
+    {
+      "asset": "resources.assets",
+      "path_id": 153,
+      "name": "orange kid",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "resources.assets",
+      "path_id": 154,
+      "name": "LiberationSans",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 480,
+      "name": "Rigid Square Dynamic",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 481,
+      "name": "Kontrapunkt-Bold",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 482,
+      "name": "Rigid Square EL Italic",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 483,
+      "name": "Kontrapunkt-LightItalic 1",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 484,
+      "name": "Rigid Square Regular",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 485,
+      "name": "NotoSansSC-Black",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 486,
+      "name": "MonumentExtended-Ultrabold 80",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 487,
+      "name": "NotoSerifJP-Regular",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 488,
+      "name": "Kosugi-Regular",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 489,
+      "name": "Kontrapunkt-LightItalic 10",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 490,
+      "name": "MonumentExtended-Ultrabold",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 491,
+      "name": "Rigid Square Light",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 492,
+      "name": "Kontrapunkt-Light",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 493,
+      "name": "NotoSerifSC-Regular",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 494,
+      "name": "MonumentExtended-Regular",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 495,
+      "name": "NotoSansSC-Light",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 496,
+      "name": "DelaGothicOne-Regular",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    },
+    {
+      "asset": "sharedassets0.assets",
+      "path_id": 497,
+      "name": "Kontrapunkt-Light 15",
+      "embedded_font_bytes": 0,
+      "hangul_sample_supported": false,
+      "supported_hangul_sample": ""
+    }
+  ],
+  "fonts_with_full_hangul_sample": []
+}
