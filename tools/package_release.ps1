@@ -45,6 +45,7 @@ $files = @(
     "tools\validate_translation.py",
     "tools\verify_release_package.py",
     "tools\check_public_safety.py",
+    "tools\smoke_release_install.py",
     "plugins\CitizenSleeper2KoreanFontLoader\CitizenSleeper2KoreanFontLoader.cs",
     "plugins\CitizenSleeper2KoreanFontLoader\CitizenSleeper2KoreanFontLoader.csproj",
     "third_party\fonts\nanumgothic\NanumGothic-Regular.ttf",
@@ -85,6 +86,11 @@ Compress-Archive -LiteralPath $packageRoot -DestinationPath $zipPath -Force
 python (Join-Path $repoRoot "tools\verify_release_package.py") $zipPath
 if ($LASTEXITCODE -ne 0) {
     throw "Release package verification failed with exit code $LASTEXITCODE"
+}
+
+python (Join-Path $repoRoot "tools\smoke_release_install.py") $zipPath
+if ($LASTEXITCODE -ne 0) {
+    throw "Release package smoke test failed with exit code $LASTEXITCODE"
 }
 
 Write-Host "Release package created: $zipPath"

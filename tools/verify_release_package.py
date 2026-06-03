@@ -26,6 +26,7 @@ REQUIRED_SUFFIXES = {
     "tools/find_game_dir.py",
     "tools/diagnose_install.py",
     "tools/check_public_safety.py",
+    "tools/smoke_release_install.py",
     "tools/validate_translation.py",
     "plugins/CitizenSleeper2KoreanFontLoader/bin/Release/CitizenSleeper2KoreanFontLoader.dll",
     "third_party/fonts/nanumgothic/NanumGothic-Regular.ttf",

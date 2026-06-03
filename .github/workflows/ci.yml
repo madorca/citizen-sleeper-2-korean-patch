@@ -38,3 +38,6 @@ jobs:
       - name: Build and verify release package
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File tools\package_release.ps1 -Version "ci"
+
+      - name: Smoke-test extracted release package
+        run: python tools\smoke_release_install.py dist\release\CitizenSleeper2KoreanPatch-ci.zip

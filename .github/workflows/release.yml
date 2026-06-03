@@ -64,6 +64,9 @@ jobs:
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File tools\package_release.ps1 -Version "${{ steps.version.outputs.version }}"
 
+      - name: Smoke-test extracted release package
+        run: python tools\smoke_release_install.py dist\release\CitizenSleeper2KoreanPatch-${{ steps.version.outputs.version }}.zip
+
       - name: Compute package digest
         id: digest
         shell: pwsh
