@@ -23,7 +23,7 @@ permissions:
 jobs:
   build-release:
     name: Build verified release zip
-    runs-on: windows-latest
+    runs-on: windows-2025
 
     steps:
       - name: Check out repository

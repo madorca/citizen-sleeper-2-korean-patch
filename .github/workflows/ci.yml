@@ -9,7 +9,7 @@ on:
 jobs:
   validate:
     name: Validate patch workflow
-    runs-on: windows-latest
+    runs-on: windows-2025
 
     steps:
       - name: Check out repository
