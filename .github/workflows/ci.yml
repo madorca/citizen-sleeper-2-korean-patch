@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate patch workflow
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest
+
+      - name: Check public repository safety
+        run: python tools\check_public_safety.py
+
+      - name: Run unit tests
+        run: python -m pytest tests -q
+
+      - name: Validate sample translation
+        run: python tools\validate_translation.py --translation translations\ko\sample_patch.json
+
+      - name: Build and verify release package
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools\package_release.ps1 -Version "ci"

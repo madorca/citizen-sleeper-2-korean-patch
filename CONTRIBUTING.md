@@ -12,6 +12,7 @@
 ## 개발 확인
 
 ```powershell
+python tools\check_public_safety.py
 python -m pytest tests -q
 python tools\validate_translation.py --translation translations\ko\sample_patch.json
 powershell -ExecutionPolicy Bypass -File tools\package_release.ps1 -Version "local-check"
@@ -23,6 +24,8 @@ powershell -ExecutionPolicy Bypass -File tools\package_release.ps1 -Version "loc
 2. `tools\create_translation_template.py` 또는 `tools\create_translation_chunks.py`로 작업 파일을 만듭니다.
 3. 번역 후 `tools\validate_translation.py`로 JSON 구조와 항목을 확인합니다.
 4. 최종 패치에는 번역 결과만 포함하고, 추출 원문 전체는 공개하지 않습니다.
+
+자세한 번역 협업 흐름은 `docs/translation-workflow.ko.md`를 참고하세요.
 
 ## 라이선스
 
