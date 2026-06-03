@@ -30,3 +30,14 @@ powershell -ExecutionPolicy Bypass -File tools\package_release.ps1 -Version "loc
 ## 라이선스
 
 프로젝트 코드는 MIT License입니다. 포함된 Nanum Gothic 폰트는 SIL Open Font License 1.1을 따르며, 자세한 내용은 `third_party/fonts/nanumgothic/OFL.txt`를 확인하세요.
+
+## 릴리스
+
+`poc-*` 또는 `release-*` 태그를 push하면 GitHub Actions가 테스트와 공개 안전성 검사를 실행한 뒤 release zip을 생성합니다.
+
+```powershell
+git tag poc-1.7-example
+git push origin poc-1.7-example
+```
+
+전체 번역이 끝나기 전 검증용 빌드는 `poc-*` 태그를 사용하고, 플레이어용 정식 배포 후보는 `release-*` 태그를 사용합니다.

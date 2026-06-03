@@ -6,6 +6,12 @@ The patcher does not distribute original game assets. It reads the user's instal
 
 Korean user instructions are available in `README.ko.md`.
 
+Latest public builds are attached to GitHub Releases:
+
+```text
+https://github.com/madorca/citizen-sleeper-2-korean-patch/releases
+```
+
 ## Current Status
 
 - Supported game version: `1.2.23`
