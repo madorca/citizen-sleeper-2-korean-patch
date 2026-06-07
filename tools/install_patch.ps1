@@ -19,6 +19,12 @@ param(
 
     [switch]$SkipTextPatch,
 
+    [switch]$SkipUiPatch,
+
+    [switch]$SkipSharedUiPatch,
+
+    [switch]$SkipLevelLabelPatch,
+
     [string]$FontBundle = "",
 
     [string]$FontFile = "",
@@ -30,6 +36,9 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $pythonScript = Join-Path $repoRoot "tools\apply_patch.py"
+$sharedUiPatchScript = Join-Path $repoRoot "tools\patch_sharedassets_ui.py"
+$uiPatchScript = Join-Path $repoRoot "tools\patch_level0_ui.py"
+$levelLabelPatchScript = Join-Path $repoRoot "tools\patch_level_labels.py"
 $findGameScript = Join-Path $repoRoot "tools\find_game_dir.py"
 $manifest = Join-Path $repoRoot "patch_manifest.json"
 $translationPath = Join-Path $repoRoot $Translation
@@ -41,10 +50,10 @@ if ($InstallFontLoader -and $Restore) {
 if ($InstallFontLoader -and $RemoveFontLoader) {
     throw "-InstallFontLoader cannot be combined with -RemoveFontLoader."
 }
-if ($SkipTextPatch -and $Restore) {
-    throw "-SkipTextPatch cannot be combined with -Restore."
+if (($SkipTextPatch -or $SkipUiPatch -or $SkipSharedUiPatch -or $SkipLevelLabelPatch) -and $Restore) {
+    throw "-SkipTextPatch/-SkipUiPatch/-SkipSharedUiPatch/-SkipLevelLabelPatch cannot be combined with -Restore."
 }
-if ($Status -and ($Restore -or $SkipTextPatch -or $InstallFontLoader -or $RemoveFontLoader -or $InstallBepInEx)) {
+if ($Status -and ($Restore -or $SkipTextPatch -or $SkipUiPatch -or $SkipSharedUiPatch -or $SkipLevelLabelPatch -or $InstallFontLoader -or $RemoveFontLoader -or $InstallBepInEx)) {
     throw "-Status cannot be combined with install, restore, or font loader options."
 }
 
@@ -148,6 +157,51 @@ if (-not $SkipTextPatch) {
     }
 } else {
     Write-Host "Skipping TextAsset patch step."
+}
+
+if (-not $Status -and -not $Restore -and -not $SkipSharedUiPatch) {
+    $sharedUiArguments = @($sharedUiPatchScript, "--game-dir", $GameDir)
+    if ($DryRun) {
+        $sharedUiArguments += "--dry-run"
+    }
+    python @sharedUiArguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "Shared UI patch command failed with exit code $LASTEXITCODE"
+    }
+} elseif ($SkipSharedUiPatch) {
+    Write-Host "Skipping shared UI/item patch step."
+}
+
+if (-not $Status -and -not $SkipUiPatch) {
+    $uiArguments = @($uiPatchScript, "--game-dir", $GameDir)
+    if ($DryRun) {
+        $uiArguments += "--dry-run"
+    }
+    if ($Restore) {
+        $uiArguments += "--restore"
+    }
+    python @uiArguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "UI patch command failed with exit code $LASTEXITCODE"
+    }
+} else {
+    Write-Host "Skipping level0 UI patch step."
+}
+
+if (-not $Status -and -not $SkipLevelLabelPatch) {
+    $levelLabelArguments = @($levelLabelPatchScript, "--game-dir", $GameDir)
+    if ($DryRun) {
+        $levelLabelArguments += "--dry-run"
+    }
+    if ($Restore) {
+        $levelLabelArguments += "--restore"
+    }
+    python @levelLabelArguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "Level label patch command failed with exit code $LASTEXITCODE"
+    }
+} else {
+    Write-Host "Skipping repeated level label patch step."
 }
 
 if ($RemoveFontLoader) {
